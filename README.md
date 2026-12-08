@@ -8,6 +8,8 @@ professionnelle du Passe Numérique Pro 2026 (CNAM Paris / Le Garage Numérique 
 
 **Groupe :** Lorenzo Loconsole, Moussa Bathily, Rafael Cohen
 
+**Site en ligne :** <https://lathavren.statichost.page>
+
 ---
 
 ## Pages du site
@@ -108,6 +110,11 @@ Le dossier [`docs/`](docs/) contient la fiche identité, le moodboard, la maquet
 planning et le brief du projet — également référencés depuis la page [Disclaimer](disclaimer.html)
 du site.
 
+---
+
+## Dépôts
+
+Le dépôt principal est sur [Forgejo](https://git.legaragenumerique.fr/enzo/la-taverne-royale). [GitHub](https://github.com/suntan6z/la-taverne-royale) n'est qu'un miroir mis à jour automatiquement : ne rien modifier directement dessus.
 ---
 
 *Projet réalisé dans le cadre du Passe Numérique Pro 2026 - CNAM Paris*
