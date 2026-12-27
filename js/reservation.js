@@ -2,6 +2,7 @@
 // Calendrier de disponibilités + créneaux horaires, basés sur les horaires
 // d'ouverture affichés sur la page contact. Site fictif : aucune base de
 // données, l'envoi du formulaire renvoie vers la page de confirmation.
+// Le site est statique (pas de serveur pour recevoir un POST).
 
 // Fenêtres de service par jour de la semaine (0 = dimanche … 6 = samedi).
 // Chaque fenêtre : ["début", "fin"] au format 24h.
@@ -218,14 +219,31 @@ function choisirCreneau(heure, btn) {
   champHeure.value = heure.replace(":", "h");
 }
 
-// ----- Validation à l'envoi -----
+// ----- Validation et envoi -----
 
-function validerAvantEnvoi(e) {
+// Les champs n'ont pas d'attribut name : rien n'est ajouté à l'URL (le
+// téléphone et les allergies ne doivent pas finir dans l'historique ou les
+// journaux du serveur). Seul ce qu'affiche la page de confirmation est
+// transmis, dans le sessionStorage de l'onglet.
+function envoyer(e) {
+  e.preventDefault();
+  if (!validerAvantEnvoi()) return;
+  const valeur = (id) => document.getElementById(id).value.trim();
+  sessionStorage.setItem("reservation", JSON.stringify({
+    prenom: valeur("resa-prenom"),
+    nom: valeur("resa-nom"),
+    date: champDate.value,
+    heure: champHeure.value,
+    personnes: valeur("resa-personnes"),
+  }));
+  window.location.href = formulaire.getAttribute("action");
+}
+
+function validerAvantEnvoi() {
   // La validation native gère prénom, nom, téléphone, personnes.
   // On complète ici pour la date et l'heure (champs readonly non validables
   // nativement).
   if (!champDate.value || !champHeure.value) {
-    e.preventDefault();
     creneauxInvite.textContent = !champDate.value
       ? "Merci de choisir une date dans le calendrier."
       : "Merci de choisir un créneau horaire.";
@@ -235,7 +253,9 @@ function validerAvantEnvoi(e) {
       behavior: "smooth",
       block: "center",
     });
+    return false;
   }
+  return true;
 }
 
 // ----- Navigation entre les mois -----
@@ -250,7 +270,7 @@ btnNext.addEventListener("click", () => {
   afficherCalendrier();
 });
 
-formulaire.addEventListener("submit", validerAvantEnvoi);
+formulaire.addEventListener("submit", envoyer);
 
 // Rendu initial
 afficherCalendrier();

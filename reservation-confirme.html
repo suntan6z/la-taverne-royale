@@ -93,15 +93,18 @@
   </div>
 
   <script>
-    // Récupère les détails de la réservation transmis via l'URL (site fictif,
-    // aucune base de données) et remplit le récapitulatif.
+    // Récupère les détails de la réservation laissés par js/reservation.js
+    // dans le sessionStorage (site fictif, aucune base de données) et remplit
+    // le récapitulatif. On les efface aussitôt : ils ne servent qu'une fois.
     (function () {
-      const params = new URLSearchParams(window.location.search);
-      const prenom = params.get("prenom");
-      const nom = params.get("nom");
-      const date = params.get("date");
-      const heure = params.get("heure");
-      const personnes = params.get("personnes");
+      let resa = {};
+      try {
+        resa = JSON.parse(sessionStorage.getItem("reservation")) || {};
+      } catch (e) {
+        resa = {};
+      }
+      sessionStorage.removeItem("reservation");
+      const { prenom, nom, date, heure, personnes } = resa;
 
       if (prenom || date || heure || personnes) {
         const recap = document.getElementById("recap-resa");
