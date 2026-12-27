@@ -49,7 +49,7 @@ la-taverne-royale/
 │   ├── index.js            <- Logique du carrousel / accueil
 │   └── reservation.js      <- Logique du calendrier de réservation
 │
-├── images/             <- Images du site
+├── images/             <- Images du site (JPEG de repli 1600 px + variantes WebP 480 à 2400 px)
 │
 ├── assets/
 │   ├── logo.png / logo.svg               <- Logo principal
@@ -61,6 +61,17 @@ la-taverne-royale/
 
 Chaque page HTML charge `css/bootstrap.min.css` puis `css/style.css`, et `js/bootstrap.bundle.min.js`
 avant `</body>`.
+
+Les photos sont servies via `<picture>` : le navigateur choisit la variante WebP adaptée à l'écran
+(`srcset` / `sizes`), le JPEG sert de repli, et les images hors de l'écran sont chargées en différé
+(`loading="lazy"`). Pour ajouter une photo, générer ses variantes avec ImageMagick, par exemple :
+
+```bash
+for w in 480 800 1200 1600 2400; do
+  magick photo.jpg -auto-orient -resize ${w}x -strip -quality 85 images/photo-$w.webp
+done
+magick photo.jpg -auto-orient -resize 1600x -strip -interlace Plane -quality 82 images/photo.jpg
+```
 
 ---
 
