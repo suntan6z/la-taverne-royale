@@ -178,10 +178,26 @@ function afficherCreneaux(date) {
     return;
   }
 
+  // Aujourd'hui, on ne propose que les créneaux encore à venir
+  const maintenant = new Date();
+  const minutesMin = date.getTime() === aujourdhui.getTime()
+    ? maintenant.getHours() * 60 + maintenant.getMinutes()
+    : -1;
+  const creneauxAVenir = (fenetre) =>
+    creneauxDeFenetre(fenetre).filter((heure) => versMinutes(heure) > minutesMin);
+
+  if (fenetres.every((fenetre) => creneauxAVenir(fenetre).length === 0)) {
+    creneauxInvite.textContent = "Plus aucun créneau aujourd'hui : choisissez un autre jour.";
+    creneauxInvite.style.display = "";
+    return;
+  }
+
   creneauxInvite.style.display = "none";
 
   // Un groupe par service (déjeuner / dîner)
   fenetres.forEach((fenetre) => {
+    const creneaux = creneauxAVenir(fenetre);
+    if (creneaux.length === 0) return;
     const debutMin = versMinutes(fenetre[0]);
     const service = debutMin < 17 * 60 ? "Déjeuner" : "Dîner";
 
@@ -196,7 +212,7 @@ function afficherCreneaux(date) {
     const ligne = document.createElement("div");
     ligne.className = "creneau-liste";
 
-    creneauxDeFenetre(fenetre).forEach((heure) => {
+    creneaux.forEach((heure) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "creneau-btn";
